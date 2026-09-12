@@ -1,7 +1,6 @@
 # Glacier EQ
 
-**Cross-platform parametric EQ editor for USB DACs.**
-Talks to hardware over HID, edits EQ locally, and works entirely offline.
+Parametric EQ editor for USB DACs. It talks to supported hardware over HID and keeps edits on the device. Works offline.
 
 ## Links
 
@@ -16,7 +15,7 @@ Talks to hardware over HID, edits EQ locally, and works entirely offline.
 - **[CLI Reference](CLI)** — Full syntax and examples for the `glacier-eq-cli` tool (profiles, AutoEQ, and direct hardware control).
 - **[Development](Development)** — Dependencies, build commands, Android setup, project layout, and roadmap.
 
-## GUI Quick Start
+## GUI quick start
 
 1. Plug in a supported DAC.
 2. Open Glacier EQ (desktop, Android, or web).
@@ -25,9 +24,9 @@ Talks to hardware over HID, edits EQ locally, and works entirely offline.
 5. Edit preamp, bands, filter type, frequency, gain, and Q.
 6. Push changes back to the device.
 
-## Supported Devices
+## Supported devices
 
-If your DAC appears here, plug it in and check the device picker. `Family match` means the USB family looks compatible, but the exact model still needs more hardware reports.
+If your DAC is listed below, plug it in and check the device picker. `Family match` means the USB family looks compatible, but the exact model still needs more hardware reports.
 
 | Status | Device |
 | --- | --- |

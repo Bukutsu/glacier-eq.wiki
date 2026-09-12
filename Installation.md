@@ -4,7 +4,7 @@
 
 Open [bukutsu.github.io/glacier-eq](https://bukutsu.github.io/glacier-eq/) in Chrome or Edge. Nothing to install. Needs a Chromium browser with WebHID.
 
-## Desktop & Android
+## Desktop and Android
 
 Download a build from the [releases page](https://github.com/Bukutsu/glacier-eq/releases).
 
@@ -16,7 +16,7 @@ cd glacier-eq
 makepkg -si
 ```
 
-The package installs `udev/69-glacier-eq.rules`. Replug the DAC after installation — the desktop build should then open it without asking polkit for elevation.
+The package installs `udev/69-glacier-eq.rules`. Replug the DAC after installation. The desktop build should then open it without asking polkit for elevation.
 
 ### From source
 
