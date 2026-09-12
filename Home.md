@@ -1,19 +1,19 @@
 # Glacier EQ
 
-Parametric EQ editor for USB DACs. It talks to supported hardware over HID and keeps edits on the device. Works offline.
+Parametric EQ editor for USB DACs. It talks to supported DACs over HID and keeps your edits on the device. Works offline.
 
 ## Links
 
-- **[Main Repository](https://github.com/Bukutsu/glacier-eq)** — Source code, issue tracker, and releases.
-- **[Web Version](https://bukutsu.github.io/glacier-eq/)** — Use Glacier EQ directly in your browser.
+- [Main repository](https://github.com/Bukutsu/glacier-eq): source code, issues, and releases.
+- [Web version](https://bukutsu.github.io/glacier-eq/): use Glacier EQ directly in your browser.
 
 ## Documentation
 
-- **[Installation](Installation)** — Web, desktop, Android, Arch, and from-source builds.
-- **[Supported Devices](Supported-Devices)** — Full compatibility list and protocols.
-- **[Troubleshooting](Troubleshooting)** — Linux HID permissions and connection fixes.
-- **[CLI Reference](CLI)** — Full syntax and examples for the `glacier-eq-cli` tool (profiles, AutoEQ, and direct hardware control).
-- **[Development](Development)** — Dependencies, build commands, Android setup, project layout, and roadmap.
+- [Installation](Installation): web, desktop, Android, Arch, and from-source builds.
+- [Supported devices](Supported-Devices): full compatibility list and protocols.
+- [Troubleshooting](Troubleshooting): Linux HID permissions and connection fixes.
+- [CLI reference](CLI): syntax and examples for the `glacier-eq-cli` tool (profiles, AutoEQ, and direct hardware control).
+- [Development](Development): dependencies, build commands, Android setup, project layout, and roadmap.
 
 ## GUI quick start
 
@@ -41,4 +41,4 @@ If your DAC is listed below, plug it in and check the device picker. `Family mat
 | Testing | JCally JM12 |
 | Testing | Truthear KEYX |
 
-Full details: [Supported Devices](Supported-Devices).
+Full details: [Supported devices](Supported-Devices).

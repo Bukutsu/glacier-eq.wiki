@@ -34,7 +34,7 @@ For browser use (or manual installs), add a rule:
    sudo udevadm trigger
    ```
 
-Chromium Flatpak and Snap installs may also need USB access enabled in the sandbox permissions manager, such as Flatseal.
+On Flatpak or Snap Chromium, also allow USB access in the sandbox settings (e.g. Flatseal).
 
 ## Still stuck?
 

@@ -1,8 +1,8 @@
 # Glacier EQ CLI
 
-Offline, synchronous, no GUI. Data goes to `stdout`, diagnostics to `stderr`. Pipe it.
+No GUI, runs offline. Data goes to `stdout` and diagnostics to `stderr`, so you can pipe it.
 
-## Profiles & Math
+## Profiles and math
 
 Local storage defaults to standard OS app data directories. Override with `GLACIER_EQ_HOME`.
 
@@ -23,7 +23,7 @@ glacier-eq-cli response profile.txt > response.csv
 
 ## AutoEQ
 
-Provide two `frequency,dB` files. Output is AutoEQ standard format.
+Give it two `frequency,dB` files. Output is AutoEQ standard format.
 
 ```sh
 glacier-eq-cli autoeq measurement.csv target.csv \
@@ -33,7 +33,7 @@ glacier-eq-cli autoeq measurement.csv target.csv \
 ## Hardware (HID)
 
 Direct USB access (desktop only). Omit `--device` if exactly one supported DAC is plugged in.
-**Mutations require `--yes`.** Push always reads back to verify.
+Changes need `--yes`. Push always reads back to verify.
 
 ```sh
 # List supported devices and their paths/IDs
@@ -47,9 +47,9 @@ glacier-eq-cli hardware apply tuned.txt --yes
 glacier-eq-cli hardware push tuned.txt --device 3302:43e8 --yes
 ```
 
-## DAC Controls
+## DAC controls
 
-Walkplay/Savitech utility features.
+Extras on Walkplay/Savitech DACs.
 
 ```sh
 glacier-eq-cli controls status

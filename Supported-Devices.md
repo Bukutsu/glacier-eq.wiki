@@ -17,7 +17,7 @@ If your DAC is listed below, plug it in and check the device picker. `Family mat
 | Testing | FiiO KA Series |
 | Testing | Truthear KEYX |
 
-Discovery, validation, capabilities, and the device picker all use the registry in [`glacier-core/src/device/walkplay.rs`](https://github.com/Bukutsu/glacier-eq/blob/main/glacier-core/src/device/walkplay.rs).
+Supported devices are defined in the registry in [`glacier-core/src/device/walkplay.rs`](https://github.com/Bukutsu/glacier-eq/blob/main/glacier-core/src/device/walkplay.rs). Discovery, validation, and the picker all read from it.
 
 Protocols: Walkplay/Savitech, Moondrop, and FiiO.
 

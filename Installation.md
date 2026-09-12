@@ -16,7 +16,7 @@ cd glacier-eq
 makepkg -si
 ```
 
-The package installs `udev/69-glacier-eq.rules`. Replug the DAC after installation. The desktop build should then open it without asking polkit for elevation.
+The package installs `udev/69-glacier-eq.rules`. Replug the DAC after installation. The desktop build should then open it without a polkit prompt.
 
 ### From source
 
