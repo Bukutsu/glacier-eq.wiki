@@ -24,3 +24,7 @@ Protocols: Walkplay/Savitech, Moondrop, and FiiO.
 Hardware extras on supported Walkplay/Savitech DACs: DAC filter, amp mode, output gain, balance, mic monitor, and reset.
 
 Not listed? Plug it in. If it shows up in the picker, report it in [Issues](https://github.com/Bukutsu/glacier-eq/issues) so the list can grow.
+
+## Thanks
+
+Thanks to [@Alpha-Wolf9933](https://github.com/Alpha-Wolf9933) for testing the TRN Black Pearl and confirming the fix.
