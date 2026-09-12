@@ -1,6 +1,6 @@
 # Glacier EQ
 
-**Cross-platform parametric EQ editor for USB DACs.** 
+**Cross-platform parametric EQ editor for USB DACs.**
 Talks to hardware over HID, edits EQ locally, and works entirely offline.
 
 ## Links
@@ -10,7 +10,11 @@ Talks to hardware over HID, edits EQ locally, and works entirely offline.
 
 ## Documentation
 
+- **[Installation](Installation)** — Web, desktop, Android, Arch, and from-source builds.
+- **[Supported Devices](Supported-Devices)** — Full compatibility list and protocols.
+- **[Troubleshooting](Troubleshooting)** — Linux HID permissions and connection fixes.
 - **[CLI Reference](CLI)** — Full syntax and examples for the `glacier-eq-cli` tool (profiles, AutoEQ, and direct hardware control).
+- **[Development](Development)** — Dependencies, build commands, Android setup, project layout, and roadmap.
 
 ## GUI Quick Start
 
@@ -37,3 +41,5 @@ If your DAC appears here, plug it in and check the device picker. `Family match`
 | Testing | FiiO JA11 / KA Series |
 | Testing | JCally JM12 |
 | Testing | Truthear KEYX |
+
+Full details: [Supported Devices](Supported-Devices).
