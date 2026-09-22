@@ -2,39 +2,54 @@
 
 ## System dependencies
 
-Building the Tauri desktop app on Linux requires GTK 3, WebKitGTK, `pkg-config`, and related build tools.
+The desktop build on Linux needs GTK 3, WebKitGTK, `pkg-config`, and the usual Rust and C build tools.
 
-**Debian / Ubuntu**
+### Debian or Ubuntu
 
 ```sh
 sudo apt update
 sudo apt install -y build-essential curl wget file libssl-dev libgtk-3-dev libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev pkg-config
 ```
 
-**Arch Linux**
+### Arch Linux
 
 ```sh
 sudo pacman -S --needed base-devel curl wget file openssl gtk3 webkit2gtk-4.1 libappindicator-gtk3 librsvg pkg-config
 ```
 
-**Fedora**
+### Fedora
 
 ```sh
 sudo dnf install @development-tools webkit2gtk4.1-devel openssl-devel curl wget file libappindicator-gtk3-devel librsvg2-devel gtk3-devel pkgconf-pkg-config
 ```
 
-## Useful commands
+## Setup and useful commands
 
 ```sh
-npm run wasm:build       # build WASM module (glacier-core)
-npm run dev              # frontend only
-npm run tauri dev        # desktop app
-npm run build            # TypeScript + Vite
-cargo check              # Rust workspace
+git clone https://github.com/Bukutsu/glacier-eq.git
+cd glacier-eq
+npm install
+
+# Web development server
+npm run dev
+
+# Tauri desktop development
+npm run tauri dev
+
+# Production web build
+npm run build
+
+# Desktop frontend build
+npm run build:desktop
+
+# Rust checks and tests
+cargo check
 cargo test -p glacier-core
 ```
 
-To run the optional local check before pushing:
+The web build generates the WASM package before Vite runs. The desktop frontend does not bundle that WASM package because desktop hardware access uses the native backend.
+
+To enable the optional local check before pushing:
 
 ```sh
 git config core.hooksPath .githooks
@@ -42,38 +57,34 @@ git config core.hooksPath .githooks
 
 ## Android
 
+Check the Android toolchain and initialize Tauri once:
+
 ```sh
 npm run android:doctor
 npm run android:init
+```
+
+Run or build the app with:
+
+```sh
 npm run android:dev
 npm run android:apk
 ```
 
-Android builds require JDK 17–23 (Gradle 8.14 rejects newer JDKs), the Android SDK, and NDK r26 or newer. `tauri android init` auto-detects them from `ANDROID_HOME` and `NDK_HOME`; run `npm run android:doctor` to verify. If your system `java` is too new, point Gradle at a compatible JDK via `org.gradle.java.home` in `~/.gradle/gradle.properties`.
-
-CI holds the release APK signing credentials.
+Android builds require JDK 17 through 23, the Android SDK, and NDK r26 or newer. `tauri android init` reads `ANDROID_HOME` and `NDK_HOME`. If the system JDK is too new, set a compatible JDK with `org.gradle.java.home` in `~/.gradle/gradle.properties`.
 
 ## Project layout
 
 ```text
-glacier-core/       Rust EQ and device logic
+glacier-core/       Rust EQ, AutoEQ, profile, and device logic
 src/                React frontend
-src-tauri/          Tauri backend
+src-tauri/          Tauri desktop and Android backend
 tauri-plugin-hid/   Local HID plugin
-scripts/            Helper scripts
+scripts/            Build helpers
+udev/               Linux USB permission rules
 ```
 
-## Roadmap
-
-- [x] Real-time frequency response graph
-- [x] AutoEQ matching
-- [x] Desktop and Android builds
-- [x] More DAC families beyond Walkplay/Savitech
-- [ ] Interactive filter adjustment from the graph
-- [ ] Full-screen Android filter adjustment
-- [x] Command-line profile tools
-- [ ] Multi-device support
-- [ ] Localization
+The project uses React and Vite for the frontend, Rust for shared EQ and device logic, and Tauri for desktop and Android packaging.
 
 ## Credits
 
@@ -82,4 +93,4 @@ scripts/            Helper scripts
 - [hidapi](https://github.com/libusb/hidapi)
 - [devicePEQ](https://github.com/jeromeof/devicePEQ)
 - [AutoEQ-C](https://github.com/peqdb/autoeq-c)
-- [Audiocular-Aura](https://github.com/mandy321/Audiocular-Aura), used as a reference for Moondrop and FiiO HID protocol behavior
+- [Audiocular-Aura](https://github.com/mandy321/Audiocular-Aura), used as a reference for Moondrop and FiiO HID protocol behavior.

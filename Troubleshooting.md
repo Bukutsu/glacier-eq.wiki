@@ -1,41 +1,49 @@
 # Troubleshooting
 
-## Linux: browser says `NotAllowedError: Failed to open the device`
+## Linux HID permissions
 
-Chromium and the desktop build need udev access to raw USB HID devices on Linux. The packaged `udev/69-glacier-eq.rules` handles the desktop build.
+The web app and desktop build need permission to open the DAC's raw HID device. The packaged desktop build includes `udev/69-glacier-eq.rules`. The desktop Settings page can also install the Linux USB permissions.
 
-For browser use (or manual installs), add a rule:
+If you install the rules manually, create `/etc/udev/rules.d/69-glacier-dac.rules`:
 
-1. Create a udev rule file:
+```text
+# Walkplay / EPZ devices
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3302", MODE="0666", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="262a", MODE="0666", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0661", MODE="0666", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0666", MODE="0666", TAG+="uaccess"
 
-   ```sh
-   sudo nano /etc/udev/rules.d/69-glacier-dac.rules
-   ```
+# Moondrop
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2fc6", MODE="0666", TAG+="uaccess"
 
-2. Add these rules for compatible DACs:
+# FiiO and other supported fixed-product devices
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="35d8", ATTRS{idProduct}=="011d", MODE="0666", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2972", MODE="0666", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="31b2", ATTRS{idProduct}=="0111", MODE="0666", TAG+="uaccess"
 
-   ```text
-   # Walkplay / FiiO / Moondrop / EPZ DACs
-   KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3302", MODE="0666", TAG+="uaccess"
-   KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="262a", MODE="0666", TAG+="uaccess"
-   KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2fc6", MODE="0666", TAG+="uaccess"
-   KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2972", MODE="0666", TAG+="uaccess"
-   KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0661", MODE="0666", TAG+="uaccess"
-   KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0666", MODE="0666", TAG+="uaccess"
-   KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="35d8", MODE="0666", TAG+="uaccess"
-   KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="31b2", MODE="0666", TAG+="uaccess"
-   KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0d8c", MODE="0666", TAG+="uaccess"
-   ```
+# Truthear KEYX
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0d8c", ATTRS{idProduct}=="0210", MODE="0666", TAG+="uaccess"
+```
 
-3. Reload the rules, then replug the device:
+Reload the rules and reconnect the DAC:
 
-   ```sh
-   sudo udevadm control --reload-rules
-   sudo udevadm trigger
-   ```
+```sh
+sudo udevadm control --reload-rules
+sudo udevadm trigger
+```
 
-On Flatpak or Snap Chromium, also allow USB access in the sandbox settings (e.g. Flatseal).
+For Chromium installed through Flatpak or Snap, also allow USB access in the sandbox settings.
+
+## Check the connected device
+
+On desktop, list supported USB HID devices with:
+
+```sh
+glacier-eq-cli hardware list
+```
+
+If you omit `--device` in a CLI hardware command, exactly one supported DAC must be connected. If more than one is connected, pass its path or `VID:PID` explicitly.
 
 ## Still stuck?
 
-Open an issue at [Bukutsu/glacier-eq/issues](https://github.com/Bukutsu/glacier-eq/issues) with your DAC model, OS, app version (web/desktop), and the exact error message.
+Open an [issue](https://github.com/Bukutsu/glacier-eq/issues) with the DAC model, OS, app version, web or desktop platform, USB ID if available, and the exact error message.

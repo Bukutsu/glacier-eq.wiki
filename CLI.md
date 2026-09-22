@@ -1,55 +1,94 @@
-# Glacier EQ CLI
+# CLI reference
 
-No GUI, runs offline. Data goes to `stdout` and diagnostics to `stderr`, so you can pipe it.
+The CLI runs offline. It writes data to `stdout` and diagnostics to `stderr`, so output can be piped into another command.
 
-## Profiles and math
-
-Local storage defaults to standard OS app data directories. Override with `GLACIER_EQ_HOME`.
+Build it from the repository with:
 
 ```sh
-# Inspect and normalize to DAC limits
+cargo run -p glacier-core --bin glacier-eq-cli -- help
+```
+
+The examples below use `glacier-eq-cli` as if it is on `PATH`.
+
+## Devices and profiles
+
+List registered device profiles:
+
+```sh
+glacier-eq-cli devices
+```
+
+Inspect and normalize an AutoEQ profile. Use `-` for standard input. Pass a `VID:PID` to normalize against a specific device profile.
+
+```sh
 glacier-eq-cli inspect profile.txt
 cat profile.txt | glacier-eq-cli normalize - 3302:43e8
+```
 
-# Store and list
-glacier-eq-cli profile save Daily profile.txt
+Stored profiles use the standard AutoEQ text format. Their default location follows the operating system's app data directory. Set `GLACIER_EQ_HOME` to choose another location.
+
+```sh
+glacier-eq-cli profile save Daily profile.txt --yes
 glacier-eq-cli profile list
 glacier-eq-cli profile show Daily
 glacier-eq-cli profile delete Daily --yes
+```
 
-# Frequency response CSV
+Generate a frequency response CSV. The default sample rate is 96 kHz.
+
+```sh
 glacier-eq-cli response profile.txt > response.csv
 ```
 
 ## AutoEQ
 
-Give it two `frequency,dB` files. Output is AutoEQ standard format.
+Give AutoEQ a measurement curve and a target curve. Both files contain frequency and dB values.
 
 ```sh
 glacier-eq-cli autoeq measurement.csv target.csv \
   --bands 10 --steps 3000 --smooth ie --sample-rate 48000
 ```
 
-## Hardware (HID)
+Use `--smooth none`, `--smooth ie`, or `--smooth oe`. Add `--device VID:PID` to fit the result to a supported device's limits.
 
-Direct USB access (desktop only). Omit `--device` if exactly one supported DAC is plugged in.
-Changes need `--yes`. Push always reads back to verify.
+## Hardware
+
+Direct HID access is available on desktop systems. If `--device` is omitted, exactly one supported DAC must be connected.
 
 ```sh
-# List supported devices and their paths/IDs
+# List connected supported DACs
 glacier-eq-cli hardware list
 
-# Pull current EQ from device
+# Read the current EQ
 glacier-eq-cli hardware pull > current.txt
 
-# Push to RAM or flash
-glacier-eq-cli hardware apply tuned.txt --yes
+# Save to the DAC's persistent storage
 glacier-eq-cli hardware push tuned.txt --device 3302:43e8 --yes
+
+# Apply to RAM when the device supports it
+glacier-eq-cli hardware apply tuned.txt --yes
 ```
+
+Hardware writes require `--yes`. `push` writes persistent settings. `apply` writes temporary RAM settings where supported. A push reads the settings back to verify the write.
+
+## Raw HID reports
+
+Use `raw` for protocol testing. The report ID is separate from the payload. Data accepts space, comma, colon, or compact hexadecimal bytes. Use `--read-ms 0` when no response should be read.
+
+```sh
+glacier-eq-cli hardware raw \
+  --device 3302:43e8 \
+  --report-id 4b \
+  --data 80 0c 00 \
+  --read-ms 250 \
+  --yes
+```
+
+`--count N` repeats the write. `--delay-ms N` pauses between repeats. Raw writes require `--yes`.
 
 ## DAC controls
 
-Extras on Walkplay/Savitech DACs.
+These controls apply to supported Walkplay and Savitech devices:
 
 ```sh
 glacier-eq-cli controls status
@@ -58,5 +97,9 @@ glacier-eq-cli controls amp ab --yes
 glacier-eq-cli controls gain high --yes
 glacier-eq-cli controls balance -3 --yes
 glacier-eq-cli controls mic 0 --yes
-glacier-eq-cli controls reset eq|controls|factory --yes
+glacier-eq-cli controls reset eq --yes
 ```
+
+Valid filter modes are `FAST-LL`, `FAST-PC`, and `Slow-LL`. Amp modes are `a` and `ab`. Gain modes are `low` and `high`. Balance and mic volume accept values from `-15` to `15`.
+
+All mutating commands need explicit `--yes` confirmation.

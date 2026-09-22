@@ -1,44 +1,38 @@
 # Glacier EQ
 
-Parametric EQ editor for USB DACs. It talks to supported DACs over HID and keeps your edits on the device. Works offline.
+Glacier EQ edits the parametric EQ on supported USB DACs. It works offline and saves settings to the DAC, so the tuning stays with the device.
 
 ## Links
 
-- [Main repository](https://github.com/Bukutsu/glacier-eq): source code, issues, and releases.
-- [Web version](https://bukutsu.github.io/glacier-eq/): use Glacier EQ directly in your browser.
+- [Repository](https://github.com/Bukutsu/glacier-eq): source code, issues, and releases.
+- [Web app](https://bukutsu.github.io/glacier-eq/): use Glacier EQ in Chrome or Edge.
+- [Releases](https://github.com/Bukutsu/glacier-eq/releases): desktop and Android downloads.
 
-## Documentation
+## Pages
 
-- [Installation](Installation): web, desktop, Android, Arch, and from-source builds.
-- [Supported devices](Supported-Devices): full compatibility list and protocols.
-- [Troubleshooting](Troubleshooting): Linux HID permissions and connection fixes.
-- [CLI reference](CLI): syntax and examples for the `glacier-eq-cli` tool (profiles, AutoEQ, and direct hardware control).
-- [Development](Development): dependencies, build commands, Android setup, project layout, and roadmap.
+- [Installation](Installation): web, desktop, Android, Arch Linux, and source builds.
+- [Supported devices](Supported-Devices): device profiles, protocols, and current status.
+- [Troubleshooting](Troubleshooting): Linux HID permissions and connection checks.
+- [CLI reference](CLI): profiles, AutoEQ, hardware access, and DAC controls.
+- [Development](Development): dependencies, build commands, Android setup, and project layout.
 
-## GUI quick start
+## Quick start
 
 1. Plug in a supported DAC.
-2. Open Glacier EQ (desktop, Android, or web).
-3. Select the DAC and connect.
-4. Pull the current hardware state.
-5. Edit preamp, bands, filter type, frequency, gain, and Q.
-6. Push changes back to the device.
+2. Open Glacier EQ and select the DAC.
+3. Click **Connect**, then **Pull** to read the current settings.
+4. Adjust the preamp and EQ bands.
+5. Click **Push** to save the changes to the DAC.
+
+Use **Apply** when you want to test a setting in RAM on a device that supports RAM apply. Save a tuning as a profile when you want to switch back to it later.
 
 ## Supported devices
 
-If your DAC is listed below, plug it in and check the device picker. `Family match` means the USB family looks compatible, but the exact model still needs more hardware reports.
+The two devices below have been tested with hardware:
 
 | Status | Device |
 | --- | --- |
-| Confirmed | EPZ TP35 Pro |
-| Confirmed | TRN Black Pearl |
-| Family match | Audiocular Aura |
-| Family match | Fosi Audio DS2 / iBasso DC04 Pro |
-| Family match | JCally JM20 / Savitech Generic |
-| Family match | JCally JM20 Pro / Alt Savitech |
-| Testing | Moondrop Dawn Pro / Dawn Pro 2 |
-| Testing | FiiO JA11 / KA Series |
-| Testing | JCally JM12 |
-| Testing | Truthear KEYX |
+| Tested | EPZ TP35 Pro |
+| Tested | TRN Black Pearl |
 
-Full details: [Supported devices](Supported-Devices).
+The device registry also includes profiles for Audiocular, Fosi Audio, iBasso, JCally, Moondrop, FiiO, and Truthear models. See [Supported devices](Supported-Devices) before connecting one of them.
