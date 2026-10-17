@@ -61,6 +61,7 @@ JCally, Moondrop, FiiO, and Truthear models. See [Supported devices](Supported-D
 before connecting one of them. JA11-firmware tester reports do not establish
 coverage of every original JA11 or stock JM12 variant.
 
-For changes not yet in a published build, see the repository's
-[Unreleased changelog](https://github.com/Bukutsu/glacier-eq/blob/main/CHANGELOG.md).
-Current source may differ from the latest release.
+See the repository's
+[changelog](https://github.com/Bukutsu/glacier-eq/blob/main/CHANGELOG.md)
+for release history and upcoming changes. Current source may differ from the
+latest release.
