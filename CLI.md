@@ -49,7 +49,10 @@ glacier-eq-cli autoeq measurement.csv target.csv \
   --bands 10 --steps 3000 --smooth ie --sample-rate 48000
 ```
 
-Use `--smooth none`, `--smooth ie`, or `--smooth oe`. Add `--device VID:PID` to fit the result to a supported device's limits.
+Use `--smooth none`, `--smooth ie`, or `--smooth oe`. Add `--device VID:PID`
+to fit the result to a supported device's limits. One-to-five-band fits search
+filter layouts; six or more bands retain the previous fitting path. A small
+filter count cannot follow every detail of a target.
 
 ## Hardware
 
@@ -69,7 +72,21 @@ glacier-eq-cli hardware push tuned.txt --device 3302:43e8 --yes
 glacier-eq-cli hardware apply tuned.txt --yes
 ```
 
-Hardware writes require `--yes`. `push` writes persistent settings. `apply` writes temporary RAM settings where supported. A push reads the settings back to verify the write.
+Hardware writes require `--yes`. `push` writes persistent settings. `apply`
+writes temporary RAM settings where supported. A push verifies readback.
+For JA11, verification runs before the final Save because Save restarts the
+device; no read follows that report.
+
+Set `GLACIER_TRACE=1` to print timestamped HID TX/RX reports to stderr:
+
+```sh
+GLACIER_TRACE=1 glacier-eq-cli hardware pull --device 3302:43e6 \
+  > current.txt 2> hid-trace.log
+```
+
+Timestamps are elapsed milliseconds from the first traced report. EQ output
+stays on stdout. Unset the variable to disable tracing; a value of `0` still
+enables it. Review logs before sharing them.
 
 ## Raw HID reports
 
@@ -100,6 +117,26 @@ glacier-eq-cli controls mic 0 --yes
 glacier-eq-cli controls reset eq --yes
 ```
 
-Valid filter modes are `FAST-LL`, `FAST-PC`, and `Slow-LL`. Amp modes are `a` and `ab`. Gain modes are `low` and `high`. Balance and mic volume accept values from `-15` to `15`.
+Valid filter modes are `FAST-LL`, `FAST-PC`, `Slow-LL`, `Slow-PC`, and
+`NON-OS`. Amp modes are `a` and `ab`. Gain modes are `low` and `high`.
+Balance and mic volume accept values from `-15` to `15`.
+
+Use `controls reset controls --yes` for hardware controls or
+`controls reset factory --yes` for EQ and hardware defaults. Reset controls
+checks readback and verifies restoration if rollback is needed. A factory-reset
+failure can leave partial changes. Keep listening levels low.
+
+Original Dawn Pro sound controls use a separate command group and require
+native HID access. The original model has no hardware EQ:
+
+```sh
+glacier-eq-cli dawn-pro status
+glacier-eq-cli dawn-pro filter 0 --yes
+glacier-eq-cli dawn-pro gain low --yes
+glacier-eq-cli dawn-pro volume 20 --yes
+glacier-eq-cli dawn-pro led 0 --yes
+```
+
+Filters use values `0..4`, volume uses steps `0..60`, and LED uses `0..2`.
 
 All mutating commands need explicit `--yes` confirmation.
