@@ -32,8 +32,10 @@ The repository includes a PKGBUILD. Build and install it from a checkout:
 ```sh
 git clone https://github.com/Bukutsu/glacier-eq.git
 cd glacier-eq
-makepkg -si
+scripts/makepkg-local -si
 ```
+
+The script runs `makepkg` on a copy of the PKGBUILD, because `makepkg` rewrites `pkgver` in the file it runs from. Plain `makepkg -si` also works but leaves that file modified. The package file is written to the checkout root.
 
 The package installs the desktop app, `glacier-eq-cli`, and the `69-glacier-eq.rules` udev file. Reconnect the DAC after installation if it was already plugged in.
 
