@@ -2,19 +2,28 @@
 
 ## Web app
 
-Open [bukutsu.github.io/glacier-eq](https://bukutsu.github.io/glacier-eq/) in Chrome or Edge. There is nothing to install. The browser must support WebHID. The original Dawn Pro sound controls need
-the native app; its input GET_REPORT requests are unavailable through WebHID.
+Open [bukutsu.github.io/glacier-eq](https://bukutsu.github.io/glacier-eq/) in Chrome or Edge. There is nothing to install. The browser must support WebHID.
+
+The original Dawn Pro sound controls need the native app, because WebHID cannot send the request they use.
 
 ## Desktop and Android
 
 Download the latest build from the [releases page](https://github.com/Bukutsu/glacier-eq/releases).
 
+| Platform | Files |
+| --- | --- |
+| Linux (x64) | `.AppImage`, `.deb`, `.rpm` |
+| Windows (x64) | `.exe` installer, `.msi`, portable `.zip` |
+| macOS | `.dmg` for Apple silicon and Intel |
+| Android | `.apk` (arm64) |
+
+The portable Windows zip is one self-contained exe. It needs the WebView2 runtime. It was added after v0.15.0, so older releases do not have it.
+
 The desktop build accesses USB HID devices directly. Android builds need a DAC connected through a compatible USB adapter.
 
-Linux binaries built on a recent distribution are not guaranteed to run on
-older system libraries. If a build will not start, report the distribution,
-version, and loader error. A locally produced AppImage is not proof of
-compatibility with every Linux distribution.
+Linux binaries built on a recent distribution are not guaranteed to run on older system libraries. If a build will not start, report the distribution, version, and loader error.
+
+On Linux you also need USB permissions for the DAC. See [Troubleshooting](Troubleshooting).
 
 ## Arch Linux
 
@@ -42,5 +51,3 @@ npm run tauri -- dev
 ```
 
 For a web development build, use `npm run dev`. For Android setup and build commands, see [Development](Development).
-
-If the app or browser cannot open the DAC on Linux, see [Troubleshooting](Troubleshooting).

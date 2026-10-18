@@ -18,6 +18,12 @@ List registered device profiles:
 glacier-eq-cli devices
 ```
 
+Print the Linux udev rules for every supported DAC. This is the same content as the repository's `udev/69-glacier-eq.rules`:
+
+```sh
+glacier-eq-cli udev-rules
+```
+
 Inspect and normalize an AutoEQ profile. Use `-` for standard input. Pass a `VID:PID` to normalize against a specific device profile.
 
 ```sh
@@ -70,10 +76,14 @@ glacier-eq-cli hardware push tuned.txt --device 3302:43e8 --yes
 
 # Apply to RAM when the device supports it
 glacier-eq-cli hardware apply tuned.txt --yes
+
+# Apply one or more files to RAM in order
+glacier-eq-cli hardware live a.txt b.txt --yes
 ```
 
 Hardware writes require `--yes`. `push` writes persistent settings. `apply`
-writes temporary RAM settings where supported. A push verifies readback.
+writes temporary RAM settings where supported. `live` does the same for several
+files on one connection, with no backup read and no flash save. A push verifies readback.
 For JA11, verification runs before the final Save because Save restarts the
 device; no read follows that report.
 
@@ -110,7 +120,7 @@ These controls apply to supported Walkplay and Savitech devices:
 ```sh
 glacier-eq-cli controls status
 glacier-eq-cli controls filter FAST-LL --yes
-glacier-eq-cli controls amp ab --yes
+glacier-eq-cli controls amp ab --yes   # or: h
 glacier-eq-cli controls gain high --yes
 glacier-eq-cli controls balance -3 --yes
 glacier-eq-cli controls mic 0 --yes
@@ -118,7 +128,7 @@ glacier-eq-cli controls reset eq --yes
 ```
 
 Valid filter modes are `FAST-LL`, `FAST-PC`, `Slow-LL`, `Slow-PC`, and
-`NON-OS`. Amp modes are `a` and `ab`. Gain modes are `low` and `high`.
+`NON-OS`. Amp modes are `h` (Class H) and `ab` (Class AB). Gain modes are `low` and `high`.
 Balance and mic volume accept values from `-15` to `15`.
 
 Use `controls reset controls --yes` for hardware controls or
