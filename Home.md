@@ -11,8 +11,8 @@ Glacier EQ reads and edits the parametric EQ on supported USB DAC dongles. The s
 ## Pages
 
 - [Installation](Installation): web, desktop, Android, Arch Linux, and source builds.
-- [Supported devices](Supported-Devices): device list and test status.
-- [FiiO devices](FiiO-Devices): unreleased HID expansion, exact models, USB modes, and limits.
+- [Supported devices](https://bukutsu.github.io/glacier-eq/#/supported-devices): searchable catalog and test status from the web build.
+- [FiiO protocol notes](FiiO-Devices): USB modes, write constraints, sources, and limits.
 - [Troubleshooting](Troubleshooting): Linux USB permissions, connection checks, and reset errors.
 - [CLI reference](CLI): profiles, AutoEQ, hardware access, and DAC controls.
 - [Development](Development): dependencies, build commands, Android setup, and project layout.

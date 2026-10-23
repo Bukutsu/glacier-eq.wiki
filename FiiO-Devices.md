@@ -1,61 +1,23 @@
-# FiiO devices
+# FiiO protocol notes
 
-This expansion is unreleased. New profiles are source-reviewed and tested with
-synthetic transports, not confirmed on physical devices in Glacier. JA11 keeps
-its existing Tested status. External hardware reports do not make a Glacier
-profile Tested.
+For the current model list and test statuses, use the
+[searchable device catalog](https://bukutsu.github.io/glacier-eq/#/supported-devices).
+It reflects the deployed web build. If the link opens the equalizer instead,
+the deployed build predates the catalog page.
 
-## Coverage
+These notes record the protocol review of FiiO Control Web, bundle
+`index-7hb30NUo.js`, on 2026-10-23. They explain identification and write
+constraints, rather than maintaining a second support inventory. External
+hardware reports do not make a Glacier profile Tested.
 
-[FiiO Control Web](https://fiiocontrol.fiio.com/) lists **38 models** in the
-reviewed bundle, including beta entries. There are 34 HID models and four serial
-models. Glacier registers the 34 HID model routes, 30 more than the existing
-JA11, KA15, KA17, and Melody profiles. Registration does not promise that every
-firmware or USB mode works.
+## Identification and bank checks
 
-The table lists the expected fixed bank size. A new profile reads command
-`0x18` before any EQ mutation and again when reading the destination snapshot.
-A different count, missing response, or unsupported filter prevents an EQ write.
-The newer/beta models especially need real captures to confirm their bank sizes.
+A source-reviewed HID profile reads command `0x18` before an EQ mutation and
+again when reading the destination snapshot. A different count, missing response,
+or unsupported filter prevents an EQ write. Newer and beta firmware still needs
+physical-device captures to confirm its bank layout.
 
-| Model | Bands expected | Default write bank | Identification |
-| --- | ---: | --- | --- |
-| FiiO JA11 | 5 | User 1 (3) | 2972:0101 / 0102; Tested |
-| FiiO KA15 | 10 | User 3 (9), existing behavior | 2972:0104; Untested |
-| FiiO KA17 | 10 | User 1 (4) | 2972:0093; Untested |
-| SNOWSKY Melody | 10 | User 1–3 (160–162), selectable | 2972:0126; Untested |
-| FIIO BTR13 | 10 | User 1 (7) | exact USB product name; Untested |
-| FIIO BTR15 | 10 | User 1 (7) | exact USB product name; Untested |
-| FIIO BTR17 | 10 | User 1 (160) | 2972:0088; exact USB product name; Untested |
-| FIIO BTR19 | 10 | User 1 (160) | exact USB product name; Untested |
-| FIIO BTR25 | 10 | User 1 (160) | exact USB product name; Untested |
-| FIIO QX13 | 10 | User 1 (160) | 2972:0128; exact USB product name; Untested |
-| FIIO QX11 | 10 | User 1 (160) | 2972:0130; PID-gated mode; Untested |
-| FIIO FX17 | 10 | User 1 (160) | exact USB product name; Untested |
-| FIIO FX25 | 10 | User 1 (160) | exact USB product name; Untested |
-| FIIO FP3 | 10 | User 1 (160) | exact USB product name; Untested |
-| FIIO LS-TC2 | 5 | User 1 (160) | exact USB product name; Untested |
-| JadeAudio JIEZI | 5 | User 1 (160) | exact USB product name; Untested |
-| JadeAudio Trustblu | 10 | User 1 (160) | exact USB product name; Untested |
-| FIIO K13 R2R | 10 | User 1 (160) | 2972:0120; exact USB product name; Untested |
-| FIIO K13 | 10 | User 1 (160) | exact USB product name; Untested |
-| FIIO BR15 R2R | 10 | User 1 (160) | exact USB product name; Untested |
-| SNOWSKY TINY A | 10 | User 1–3 (160–162), selectable | 2972:0147; exact USB product name; Untested |
-| SNOWSKY TINY B | 5 | User 1 (160) | exact USB product name; Untested |
-| RETRO NANO | 10 | User 1 (160) | exact USB product name; Untested |
-| OAK NANO | 8 | User 1 (160) | 2972:4016; exact USB product name; Untested |
-| FIIO FG3 | 10 | User 1 (160) | exact USB product name; Untested |
-| FIIO JD1 GAMING | 10 | User 1 (160) | exact USB product name; Untested |
-| FIIO KG13 | 10 | User 1 (160) | exact USB product name; Untested |
-| JadeAudio JK13 | 10 | User 1 (160) | exact USB product name; Untested |
-| FIIO WARMER NANO | 10 | User 1 (160) | exact USB product name; Untested |
-| FIIO GAME ENGINE | 10 | User 1 (160) | exact USB product name; Untested |
-| SNOWSKY MAGE | 10 | User 1 (160) | exact USB product name; Untested |
-| FIIO BT11 | 10 | User 1 (160) | 2972:4032; PID-gated mode; Untested |
-| FIIO Air Link | 10 | User 1 (160) | 2972:4033; PID-gated mode; Untested |
-| FIIO AIR AMP | 10 | User 1 (160) | exact USB product name; Untested |
-
-The known IDs above use vendor `2972`. New product-name routes are also registered
+Known numeric routes use vendor `2972`. Product-name routes are also registered
 under vendor `0A12`, as in the reviewed reference catalog. They require the full
 USB product name, compared without case and surrounding whitespace. A missing
 PID is **not** a vendor-wide match. Unknown FiiO products and ordinary CSR devices
